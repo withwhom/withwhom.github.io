@@ -9,7 +9,7 @@
   - `calc.js`: 기록이 몇 배가 됐는지. `curves.js`: 비용 곡선이 있는 축 16개(시간과 에너지).
   - `measure.js`: 행동 공간의 크기. `rank.js`: 기술마다의 몫과 순위. 둘 다 화면 없이 node에서도 돈다.
   - `region.js`: 구와 원판 그림. `uncert.js`: 자료 오차를 넣은 순위 범위(만들어진 파일).
-- `theory.md`: 이론 노트 (`/civ-map/theory/`)
+- `theory.md`: 이론 노트 (`/civ-map/theory/`). 정의·명제는 `<div class="item def|thm|note" id="i5-1" markdown="1">` 상자로 감싸고, 수식은 모두 `$$…$$`로 쓴다. 절과 정의 번호는 `#s5-1`, `#i5-1`로 링크한다. 한글이 길어서 이 페이지만 고딕 서체를 쓴다.
 
 자료를 고치면 `node tools/uncert.js`를 돌려 `uncert.js`를 다시 만든다(400번, 약 1분 반).
 
