@@ -123,6 +123,7 @@ aside { position: sticky; top: 4rem; align-self: start; }
 .side-contact a { color: var(--accent); }
 
 /* ================= main ================= */
+main { min-width: 0; }   /* wide content (timer heatmap, long math) scrolls in its own box, not the page */
 .intro {
   font-size: 1.26rem;
   line-height: 1.58;
@@ -486,5 +487,5 @@ body:has(.pomo.is-running) .pomo-heat-days { background: color-mix(in srgb, var(
   .pomo-totals > div:nth-child(4) { border-top: 1px solid var(--line); }
   .pomo-col-val { display: none; }
   .pomo-col.is-today .pomo-col-val { display: block; }
-  .pomo-col-day { font-size: 0.6rem; }
+  .pomo-col-day { font-size: 0.6rem; display: flex; flex-direction: column-reverse; align-items: center; gap: 0.2rem; } /* month goes under the day so labels don't collide */
 }

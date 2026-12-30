@@ -316,7 +316,7 @@
       html += '<div class="pomo-col' + (isToday ? " is-today" : "") + '" title="' + niceDate(x.d) + ": " + hm(x.s) + '">' +
         '<div class="pomo-col-track"><span class="pomo-col-bar" style="height:' + pct + '%"></span>' +
         (x.s >= 60 ? '<span class="pomo-col-val" style="bottom:calc(' + pct + '% + 0.2rem)">' + short(x.s) + '</span>' : "") + '</div>' +
-        '<span class="pomo-col-day">' + (x.d.getDate() === 1 || idx === 0 ? MONTHS[x.d.getMonth()] + " " : "") + x.d.getDate() + '</span></div>';
+        '<span class="pomo-col-day">' + (x.d.getDate() === 1 || idx === 0 ? '<span class="pomo-col-month">' + MONTHS[x.d.getMonth()] + " </span>" : "") + x.d.getDate() + '</span></div>';
     });
     $("pomo-bars").innerHTML = html + "</div>";
   }
