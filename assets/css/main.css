@@ -473,7 +473,8 @@ body:has(.pomo.is-running) .pomo-heat-days { background: color-mix(in srgb, var(
 .pomo-import { cursor: pointer; }
 .pomo-danger { color: var(--muted); }
 .pomo-danger:hover, .pomo-danger.is-armed { color: var(--accent); }
-.pomo-modes button.is-armed { color: var(--mode); font-style: italic; }
+.pomo-modes button.is-armed { font-style: italic; }
+.pomo-modes button.is-armed:not([aria-selected="true"]) { color: var(--mode); }
 .pomo-data-note { margin-top: 0.5rem; font-style: italic; color: var(--ink); }
 
 .pomo-hint { margin-top: 2rem; font-size: 0.82rem; font-style: italic; color: var(--muted); }
