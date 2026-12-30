@@ -5,34 +5,30 @@ layout: default
   // Open questions used to live at /#questions on this page.
   if (location.hash === "#questions") location.replace("{{ '/questions/' | relative_url }}");
 </script>
+<div class="home">
   <p class="intro">Study notes, mostly mathematics. I write these up after each session,
   before I forget what confused me — the confusion is usually the interesting part.</p>
 
-{% assign latest = site.posts | first %}
-{% if latest %}
-  <div class="notebook">
-    <div class="notebook-top">
-      <span class="notebook-caption">Latest scrap</span>
-      <span class="notebook-tag">{% if latest.source %}{{ latest.source }}{% else %}{{ latest.tags | first }}{% endif %}</span>
-    </div>
-    <a class="notebook-title" href="{{ latest.url | relative_url }}">{{ latest.title }}</a>
-    <div class="notebook-excerpt">{{ latest.excerpt }}</div>
-    <p class="panel-note">
-      <a href="{{ latest.url | relative_url }}">Read the full scrap →</a>
-      · {{ latest.date | date: "%-d %B %Y" }}
-    </p>
-  </div>
-{% endif %}
-
   <section id="scraps">
-    <h2>Scraps</h2>
 {% for post in site.posts %}
-    <div class="entry">
-      <div class="entry-row">
-        <a class="entry-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
-        <span class="entry-meta">{{ post.date | date: "%b %Y" }}{% for tag in post.tags %}<span class="tag">{{ tag }}</span>{% endfor %}</span>
-      </div>
+{% if forloop.first %}
+    <article class="latest">
+      <h2 class="home-head">Latest scrap</h2>
+      <h3 class="latest-title"><a href="{{ post.url | relative_url }}">{% include scrap-title.html title=post.title %}</a></h3>
+      <p class="entry-meta">{{ post.date | date: "%-d %B %Y" }}{% for tag in post.tags %}<span class="tag">{{ tag }}</span>{% endfor %}{% if post.source %}<span class="tag">{{ post.source }}</span>{% endif %}</p>
+      <div class="latest-excerpt">{{ post.excerpt }}</div>
+      <p class="latest-more"><a href="{{ post.url | relative_url }}">Read the full scrap →</a></p>
+    </article>
+{% if site.posts.size > 1 %}
+    <h2 class="home-head">Earlier scraps</h2>
+{% endif %}
+{% else %}
+    <article class="entry">
+      <h3 class="entry-title"><a href="{{ post.url | relative_url }}">{% include scrap-title.html title=post.title %}</a></h3>
+      <p class="entry-meta">{{ post.date | date: "%-d %B %Y" }}{% for tag in post.tags %}<span class="tag">{{ tag }}</span>{% endfor %}</p>
       <div class="entry-desc">{{ post.excerpt }}</div>
-    </div>
+    </article>
+{% endif %}
 {% endfor %}
   </section>
+</div>
