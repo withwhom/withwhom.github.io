@@ -25,6 +25,7 @@ index.html               Scraps 탭 (메인, /)
 questions.html           Open questions 탭 (/questions/)
 pomodoro.html            Timer 탭 (/pomodoro/). 계속 쓰는 페이지이므로 삭제하지 말 것
 conjugle/                Conjugle 탭 (/conjugle/). 사이트 레이아웃 없는 독립 게임 페이지 (아래 참고)
+civ-map/                 Civ map 탭 (/civ-map/). 사이트 레이아웃 없는 독립 한국어 페이지. theory.md는 이론 노트(/civ-map/theory/). 구조와 정한 것은 civ-map/NOTES.md
 scripts/check-conjugle.js  Conjugle 데이터 검증 (빌드에서 제외)
 .github/workflows/conjugle.yml  PR마다 위 검증을 실행
 redirects/               옛 주소용 리다이렉트 페이지
@@ -44,7 +45,7 @@ assets/js/pomodoro.js    타이머 스크립트
   방문자 선택을 저장). 세리프 서체(Charter 계열), 포인트 색은 버건디 `--accent`, 보조 색은 앤티크 골드
   `--accent2`(타이머의 긴 휴식에만 슬레이트 블루 `--accent3`). 시스템 다크모드를 자동으로
   따라가게 바꾸지 않는다.
-- **탭**: Scraps(`/`), Open questions(`/questions/`), Timer(`/pomodoro/`), Conjugle(`/conjugle/`).
+- **탭**: Scraps(`/`), Open questions(`/questions/`), Timer(`/pomodoro/`), Conjugle(`/conjugle/`), Civ map(`/civ-map/`).
   콘텐츠 탭은 앞의 두 개이고, Timer는 도구 페이지라 `page` 레이아웃 대신 `default`를 직접 쓴다.
   Conjugle은 front matter 없는 정적 HTML로, 사이트 레이아웃 없이 게임 자체 디자인을 쓴다.
 - **연락처**: GitHub 링크만 둔다. 이메일 주소는 어디에도 넣지 않는다(설정, 피드, 페이지 모두).

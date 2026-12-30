@@ -34,3 +34,5 @@ exclude:
   - vendor
   - CLAUDE.md
   - scripts
+  - civ-map/NOTES.md
+  - civ-map/tools
