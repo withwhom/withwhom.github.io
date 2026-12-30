@@ -1,0 +1,9 @@
+{%- comment -%}
+  Prints a scrap title. A word with a TeX exponent or subscript, such as A^{1/x}, is wrapped
+  in \( \) so KaTeX renders it. Titles in front matter stay plain text.
+{%- endcomment -%}
+{%- assign words = include.title | split: " " -%}
+{%- for word in words -%}
+{%- if word contains "^{" or word contains "_{" -%}\({{ word }}\){%- else -%}{{ word }}{%- endif -%}
+{%- unless forloop.last -%}{{ " " }}{%- endunless -%}
+{%- endfor -%}

@@ -15,6 +15,7 @@ _includes/
   theme-toggle.html      다크모드 토글 버튼과 스크립트
   footer.html            푸터
   katex.html             KaTeX + auto-render 스크립트
+  scrap-title.html       스크랩 제목 출력. A^{1/x}처럼 ^{ 나 _{ 가 든 단어만 수식으로 렌더링 (front matter 제목은 일반 텍스트 그대로)
 _layouts/
   default.html           모든 페이지의 뼈대 (위 include들을 조립)
   page.html              탭 페이지용: 제목(h2) + 본문
