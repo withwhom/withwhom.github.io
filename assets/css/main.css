@@ -289,34 +289,35 @@ footer {
 .scrap-foot a { color: var(--accent); }
 
 /* ================= pomodoro timer (/pomodoro/) ================= */
-.pomo { --mode: var(--accent); max-width: 36rem; }
-.pomo[data-mode="short"] { --mode: var(--accent2); }
-.pomo[data-mode="long"]  { --mode: var(--accent3); }
+/* --mode is the text-strength colour of each mode, --tint a livelier version of it for filled areas */
+.pomo, body:has(.pomo) { --mode: var(--accent); --tint: #b0203f; }
+.pomo[data-mode="short"], body:has(.pomo[data-mode="short"]) { --mode: var(--accent2); --tint: #d19a1c; }
+.pomo[data-mode="long"], body:has(.pomo[data-mode="long"])  { --mode: var(--accent3); --tint: #2f74b5; }
+.pomo { max-width: 36rem; }
 body:has(.pomo) { transition: background-color 0.6s ease; }
 /* while the timer runs, the whole page takes a faint tint of the current mode */
-body:has(.pomo.is-running) { --mode: var(--accent); background: color-mix(in srgb, var(--mode) 4%, var(--bg)); }
-body:has(.pomo.is-running[data-mode="short"]) { --mode: var(--accent2); }
-body:has(.pomo.is-running[data-mode="long"]) { --mode: var(--accent3); }
+body:has(.pomo.is-running) { background: color-mix(in srgb, var(--tint) 6%, var(--bg)); }
 
 .pomo-card {
   position: relative;
   overflow: hidden;
   text-align: center;
   padding: 2.1rem 1.5rem 2.3rem;
-  --card-edge: color-mix(in srgb, var(--mode) 22%, var(--line));
+  --card-fill: color-mix(in srgb, var(--tint) 32%, var(--bg));
+  --card-edge: color-mix(in srgb, var(--mode) 55%, var(--card-fill));
   border: 1px solid var(--card-edge);
   border-radius: 10px;
-  background: var(--card-edge); /* fill matches the border, in both themes */
+  background: var(--card-fill);
   transition: background-color 0.5s ease, border-color 0.5s ease;
 }
-.pomo-progress { position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--card-edge); }
+.pomo-progress { position: absolute; top: 0; left: 0; right: 0; height: 6px; background: color-mix(in srgb, var(--mode) 22%, var(--card-fill)); }
 .pomo-progress span { display: block; height: 100%; width: 0; background: var(--mode); transition: width 0.25s linear, background-color 0.5s ease; }
 
 .pomo-modes { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.3rem; }
 .pomo-modes button {
   font: inherit;
   font-size: 0.92rem;
-  color: var(--muted);
+  color: color-mix(in srgb, var(--ink) 80%, var(--card-fill));
   background: none;
   border: 0;
   border-radius: 6px;
@@ -326,9 +327,9 @@ body:has(.pomo.is-running[data-mode="long"]) { --mode: var(--accent3); }
 }
 .pomo-modes button:hover { color: var(--ink); }
 .pomo-modes button[aria-selected="true"] {
-  color: var(--mode);
+  color: var(--bg);
   font-weight: 700;
-  background: color-mix(in srgb, var(--mode) 13%, transparent);
+  background: var(--mode);
 }
 .pomo-modes button:focus-visible, .pomo-start:focus-visible, .pomo-skip:focus-visible, .pomo-link:focus-visible {
   outline: 2px solid var(--mode); outline-offset: 3px;
@@ -371,7 +372,7 @@ body:has(.pomo.is-running[data-mode="long"]) { --mode: var(--accent3); }
   display: flex; align-items: center; justify-content: center;
   border: 0; border-radius: 6px;
   background: none;
-  color: var(--muted);
+  color: color-mix(in srgb, var(--ink) 80%, var(--card-fill));
   cursor: pointer;
 }
 .pomo-skip:hover { color: var(--mode); }
@@ -423,7 +424,7 @@ body:has(.pomo.is-running[data-mode="long"]) { --mode: var(--accent3); }
 .pomo-heat { display: flex; gap: 3px; width: max-content; }
 .pomo-heat-days, .pomo-heat-week { display: grid; grid-template-rows: 1rem repeat(7, 0.8rem); gap: 3px; }
 .pomo-heat-days { position: sticky; left: 0; z-index: 1; background: var(--bg); }
-body:has(.pomo.is-running) .pomo-heat-days { background: color-mix(in srgb, var(--mode) 4%, var(--bg)); }
+body:has(.pomo.is-running) .pomo-heat-days { background: color-mix(in srgb, var(--tint) 6%, var(--bg)); }
 .pomo-heat-days span { font-size: 0.62rem; color: var(--muted); line-height: 0.8rem; padding-right: 0.35rem; }
 .pomo-heat-month { font-size: 0.62rem; color: var(--muted); white-space: nowrap; width: 0.8rem; overflow: visible; line-height: 1rem; }
 .pomo-heat i, .pomo-legend i { display: block; width: 0.8rem; height: 0.8rem; border-radius: 2px; background: color-mix(in srgb, var(--ink) 6%, var(--bg)); }
